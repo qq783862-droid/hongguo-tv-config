@@ -1,0 +1,117 @@
+name: config probe / diff / gate / publish
+
+# 一个 job 干完四件事，无容器、无常驻服务。
+# 定时 45 分钟一次（低频、单线程、不带账号）；也可手动触发。
+"on":
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config/config.candidate.json'
+      - 'scripts/**'
+      - '.github/workflows/config-sync.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: config-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 语法自检（离线，不联网）
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 scripts/probe.py --self-test
+          python3 scripts/diff.py --self-test
+          python3 scripts/gate.py --self-test
+
+      # ── 观察面：探针 + 上游 diff ──────────────────────────────
+      - name: 探针 L0 / L0P / L1~L3（含自有发布端点自检）
+        id: probe
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 探针专用签名 sidecar；未配置时 L2/L3 明确跳过，不伪装成功
+          HG_SIGNER_URL: ${{ secrets.HG_SIGNER_URL }}
+        run: python3 scripts/probe.py --config config/config.json --out status.json
+
+      - name: 上游参数 diff
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/diff.py --out-dir reports
+
+      # ── 发布面：候选闸门 ─────────────────────────────────────
+      - name: 候选闸门（验证通过才合并）
+        id: gate
+        env:
+          HG_SIGNER_URL: ${{ secrets.HG_SIGNER_URL }}
+        run: |
+          # 只跑一次：gate.py 内部完成「差异判定 → 探针验证 → 合并/拒绝」，
+          # 并把决策落到 gate_result.json（任何分支都写）。
+          python3 scripts/gate.py || true
+          python3 - <<'PY'
+          import json, os
+          try:
+              d = json.load(open("gate_result.json"))
+          except Exception:
+              d = {"decision": "no_change"}
+          print("闸门决策:", d.get("decision"), "-", d.get("reason", ""))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("decision=%s\n" % d.get("decision"))
+          PY
+
+      - name: 发布到 guotv.uuyun.cn（原子替换）
+        if: steps.gate.outputs.decision == 'publish'
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: guotv.uuyun.cn
+          DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+        run: |
+          mkdir -p "$HOME/.ssh"
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          bash scripts/publish.sh
+
+      # ── 快照回仓库（git 历史即带日期的接口行为快照）─────────
+      - name: 提交 status / reports / history / config
+        run: |
+          git config user.name  "hongguo-config-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in status.json gate_result.json reports history \
+                   config/config.json config/bundled_config.json config/config.candidate.json; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "无变更，跳过提交"
+          else
+            git commit -m "chore(config): probe/diff snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: 告警（仅连续复现失败或闸门拒绝时）
+        if: steps.probe.outcome == 'failure' || steps.gate.outputs.decision == 'reject'
+        env:
+          WEBHOOK: ${{ secrets.NOTIFY_WEBHOOK }}
+          VERDICT: ${{ steps.probe.outcome }}
+          DECISION: ${{ steps.gate.outputs.decision }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "未配置 NOTIFY_WEBHOOK，跳过告警"; exit 0; fi
+          payload=$(python3 -c '
+          import json,os
+          print(json.dumps({"text":"红果 config 监控告警：probe=%s gate=%s 请查看 Actions 与 reports/" % (os.environ.get("VERDICT",""),os.environ.get("DECISION",""))}))
+          ')
+          curl -fsS -X POST -H 'Content-Type: application/json' -d "$payload" "$WEBHOOK" || true

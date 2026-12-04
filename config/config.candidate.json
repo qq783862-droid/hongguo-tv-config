@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-04",
+  "source_commit": "woshishiq1/drpys@22261adf",
+  "endpoint": "https://guotv.uuyun.cn/config.json",
+  "endpoints": {
+    "site": "https://hongguoduanju.com",
+    "video_model": "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+    "app_search": "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/search/tab/v/"
+  },
+  "identity": {
+    "aid": "8662",
+    "version_code": "71332",
+    "version_name": "7.1.3.32",
+    "device_type": "25053RT47C",
+    "device_brand": "Redmi",
+    "os_api": "36",
+    "os_version": "16",
+    "ua_video": "com.phoenix.read/71332 (...)",
+    "ua_app": "com.phoenix.read/72232 (...)"
+  },
+  "sign": {
+    "headers": ["x-gorgon", "x-ladon", "x-helios", "x-medusa", "x-tt-dt"],
+    "digest": "sm3",
+    "magic": "0x20230928",
+    "branch": "f13",
+    "sdk_tag": "v04.06.04-ml-android",
+    "keys": {
+      "medusa": "<FILL_FROM_UPSTREAM>",
+      "aes_v3": "<FILL_FROM_UPSTREAM>",
+      "iv": "<FILL_FROM_UPSTREAM>"
+    }
+  },
+  "playback": {
+    "routes": ["multi_video_model", "video_model", "v5_mobile"],
+    "fallback_api": true,
+    "referer": "https://novel.snssdk.com/",
+    "range_segment": 1048576,
+    "cenc": "spade_a"
+  },
+  "ui": {
+    "feed": {
+      "weights": {},
+      "same_drama_max_streak": 3,
+      "cooldown_min": 30,
+      "return_to_origin": false,
+      "prefetch_count": 2,
+      "swipe_min_distance": 50,
+      "horizontal_swipe_opens_plaza": true
+    },
+    "ambient_strength": 1.0,
+    "shelf_order": [],
+    "tab_order": ["home", "plaza", "mine"],
+    "page_swipe_min_distance": 50,
+    "first_run_hint_seconds": 3,
+    "show_first_run_hint": true,
+    "endpoint_pull_timeout_sec": 4,
+    "endpoint_pull_async": true
+  }
+}

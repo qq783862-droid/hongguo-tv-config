@@ -1,0 +1,234 @@
+{
+  "woshishiq1/drpys:spider/js/红果果[短].js": {
+    "const:SITE": "https://hongguoduanju.com",
+    "const:VIDEO_API": "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+    "const:APP_SEARCH_API": "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/search/tab/v",
+    "const:VIDEO_UA": "com.phoenix.read/71332 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3; Cronet/TTNetVersion:04657795 2026-01-23 QuicVersion:c67e9834 2025-09-08)",
+    "const:APP_UA": "com.phoenix.read/72232 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)",
+    "DEVICE.iid": "1905892595382586",
+    "DEVICE.device_id": "1905892595378490",
+    "DEVICE.ac": "wifi",
+    "DEVICE.channel": "update_64",
+    "DEVICE.aid": "8662",
+    "DEVICE.app_name": "novelread",
+    "DEVICE.version_code": "71332",
+    "DEVICE.version_name": "7.1.3.32",
+    "DEVICE.device_platform": "android",
+    "DEVICE.os": "android",
+    "DEVICE.ssmix": "a",
+    "DEVICE.device_type": "25053RT47C",
+    "DEVICE.device_brand": "Redmi",
+    "DEVICE.language": "zh",
+    "DEVICE.os_api": "36",
+    "DEVICE.os_version": "16",
+    "DEVICE.manifest_version_code": "71332",
+    "DEVICE.resolution": "1280*2772",
+    "DEVICE.dpi": "520",
+    "DEVICE.update_version_code": "71332",
+    "DEVICE.host_abi": "arm64-v8a",
+    "DEVICE.dragon_device_type": "phone",
+    "DEVICE.pv_player": "71332",
+    "DEVICE.compliance_status": "0",
+    "DEVICE.need_personal_recommend": "1",
+    "DEVICE.player_so_load": "1",
+    "DEVICE.is_android_pad_screen": "0",
+    "APP_DEVICE.version_code": "72232",
+    "APP_DEVICE.version_name": "7.2.2.32",
+    "APP_DEVICE.manifest_version_code": "72232",
+    "APP_DEVICE.update_version_code": "72232",
+    "APP_DEVICE.pv_player": "72232",
+    "__hex__": [
+      "00000000000001a0",
+      "03000000f7e85ffad7d7dc3bd62ac87057cf6118",
+      "0f0704000908030a060b050d0e010c020f05080c0009020103070e060b0a0d04060500070c000a04080f010b0d09020e060b02050403080101070a000d0c090e0d070e0f0b0208030c0509010004060a0d0902060f0b0a040807000c0503010e0c090f07060f030e020d0405010b0a000c050a090e0802040407030f01060b000b0f0408020a0700090d06010e03050c0b060a0508020c03070f0e090d0001040906080f050800040a0b030d01020c0e090d0c0604070a03030f00080105020e01000d0f090a0b0e0402080703060c0501080a0c0f0905060b000304020e070d04080f000c0f0e0d0a01060207090503040205080d0b0a0606000e0f070c09030a08040f000b01060d0c0709030e05020a070b050f00020e0108030d0c0609040d070f08050f06040b0a0e0c090002030d0c020704010b0e0e08060f09050003",
+      "1905892595378490",
+      "1905892595382586",
+      "1fe109a4125283f418de9e051a969e12",
+      "4001000000000000",
+      "4dd4c2e6b83162090e52b3c7a6733ba41cb2462b829ab58a196b39db57177524f49baf7f08e8d68d26a72e37c1a95a2f1f05a51892aef2949732b62a38aadd58",
+      "f1593376766ea98d34f31b057a9d5be4",
+      "f7e85ffad7d7dc3bd62ac87057cf6118"
+    ],
+    "__magic__": [
+      "0x20220420",
+      "0x20230928"
+    ],
+    "__algo_constant_count__": 158,
+    "__version__": [
+      "v04.06.04-ml-android",
+      "v04.06.04.03-bugfix"
+    ],
+    "__urls__": [
+      "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/search/tab/v",
+      "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+      "https://hongguoduanju.com",
+      "https://novel.snssdk.com/"
+    ],
+    "scalar:version_code": [
+      "71332",
+      "72232"
+    ],
+    "scalar:aid": [
+      "8662"
+    ],
+    "scalar:device_type": [
+      "25053"
+    ],
+    "scalar:iid": [
+      "1905892595382586"
+    ],
+    "scalar:device_id": [
+      "1905892595378490"
+    ],
+    "_note": "上游参数基线（GPL-3.0，pin 22261adf）"
+  },
+  "zzfeed/hongguoTV2:server/vendor/hongguo.cjs": {
+    "const:SITE": "https://hongguoduanju.com",
+    "const:VIDEO_API": "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+    "const:APP_SEARCH_API": "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/search/tab/v",
+    "const:VIDEO_UA": "com.phoenix.read/71332 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3; Cronet/TTNetVersion:04657795 2026-01-23 QuicVersion:c67e9834 2025-09-08)",
+    "const:APP_UA": "com.phoenix.read/72232 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)",
+    "DEVICE.iid": "1905892595382586",
+    "DEVICE.device_id": "1905892595378490",
+    "DEVICE.ac": "wifi",
+    "DEVICE.channel": "update_64",
+    "DEVICE.aid": "8662",
+    "DEVICE.app_name": "novelread",
+    "DEVICE.version_code": "71332",
+    "DEVICE.version_name": "7.1.3.32",
+    "DEVICE.device_platform": "android",
+    "DEVICE.os": "android",
+    "DEVICE.ssmix": "a",
+    "DEVICE.device_type": "25053RT47C",
+    "DEVICE.device_brand": "Redmi",
+    "DEVICE.language": "zh",
+    "DEVICE.os_api": "36",
+    "DEVICE.os_version": "16",
+    "DEVICE.manifest_version_code": "71332",
+    "DEVICE.resolution": "1280*2772",
+    "DEVICE.dpi": "520",
+    "DEVICE.update_version_code": "71332",
+    "DEVICE.host_abi": "arm64-v8a",
+    "DEVICE.dragon_device_type": "phone",
+    "DEVICE.pv_player": "71332",
+    "DEVICE.compliance_status": "0",
+    "DEVICE.need_personal_recommend": "1",
+    "DEVICE.player_so_load": "1",
+    "DEVICE.is_android_pad_screen": "0",
+    "APP_DEVICE.version_code": "72232",
+    "APP_DEVICE.version_name": "7.2.2.32",
+    "APP_DEVICE.manifest_version_code": "72232",
+    "APP_DEVICE.update_version_code": "72232",
+    "APP_DEVICE.pv_player": "72232",
+    "__hex__": [
+      "00000000000001a0",
+      "03000000f7e85ffad7d7dc3bd62ac87057cf6118",
+      "0f0704000908030a060b050d0e010c020f05080c0009020103070e060b0a0d04060500070c000a04080f010b0d09020e060b02050403080101070a000d0c090e0d070e0f0b0208030c0509010004060a0d0902060f0b0a040807000c0503010e0c090f07060f030e020d0405010b0a000c050a090e0802040407030f01060b000b0f0408020a0700090d06010e03050c0b060a0508020c03070f0e090d0001040906080f050800040a0b030d01020c0e090d0c0604070a03030f00080105020e01000d0f090a0b0e0402080703060c0501080a0c0f0905060b000304020e070d04080f000c0f0e0d0a01060207090503040205080d0b0a0606000e0f070c09030a08040f000b01060d0c0709030e05020a070b050f00020e0108030d0c0609040d070f08050f06040b0a0e0c090002030d0c020704010b0e0e08060f09050003",
+      "1905892595378490",
+      "1905892595382586",
+      "1fe109a4125283f418de9e051a969e12",
+      "4001000000000000",
+      "4dd4c2e6b83162090e52b3c7a6733ba41cb2462b829ab58a196b39db57177524f49baf7f08e8d68d26a72e37c1a95a2f1f05a51892aef2949732b62a38aadd58",
+      "f1593376766ea98d34f31b057a9d5be4",
+      "f7e85ffad7d7dc3bd62ac87057cf6118"
+    ],
+    "__magic__": [
+      "0x20220420",
+      "0x20230928"
+    ],
+    "__algo_constant_count__": 158,
+    "__version__": [
+      "v04.06.04-ml-android",
+      "v04.06.04.03-bugfix"
+    ],
+    "__urls__": [
+      "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/search/tab/v",
+      "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+      "https://hongguoduanju.com",
+      "https://novel.snssdk.com/"
+    ],
+    "scalar:version_code": [
+      "71332",
+      "72232"
+    ],
+    "scalar:aid": [
+      "8662"
+    ],
+    "scalar:device_type": [
+      "25053"
+    ],
+    "scalar:iid": [
+      "1905892595382586"
+    ],
+    "scalar:device_id": [
+      "1905892595378490"
+    ],
+    "_note": "下游 vendor + 本地修复记录"
+  },
+  "zzfeed/hongguoTV2:server/vendor/NOTICE.md": {
+    "__doc_sha__": "2702b145eaf3cba0",
+    "__lines__": 31,
+    "_note": "NOTICE：比源码 diff 更早暴露动向"
+  },
+  "N3urda/hongguoTV:kotlin-tv/core/src/main/kotlin/com/hongguotv/core/Signer.kt": {
+    "__hex__": [
+      "00000000000001a0",
+      "03000000f7e85ffad7d7dc3bd62ac87057cf6118",
+      "1fe109a4125283f418de9e051a969e12",
+      "4001000000000000",
+      "8ebdfa3806ecc5cee79423e6029ed82540bc2218bb7eaef71cb691f7aa8aa2f5",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "f1593376766ea98d34f31b057a9d5be4",
+      "f7e85ffad7d7dc3bd62ac87057cf6118"
+    ],
+    "__magic__": [
+      "0x20220420",
+      "0x20230928"
+    ],
+    "__algo_constant_count__": 15,
+    "__version__": [
+      "v04.06.04-ml-android",
+      "v04.06.04.03-bugfix",
+      "v04.10.03-ml-android",
+      "v04.10.03.04-bugfix"
+    ],
+    "__urls__": [],
+    "_note": "Kotlin 移植版签名"
+  },
+  "N3urda/hongguoTV:kotlin-tv/NOTICE.md": {
+    "__doc_sha__": "c4533414371f8ea0",
+    "__lines__": 93,
+    "_note": "移植溯源声明 + 协议动向"
+  },
+  "zhenyong97/hongguo-downloader:src/native/hongguo.js": {
+    "const:API": "https://api5-normal-sinfonlineb.fqnovel.com",
+    "const:UA": "com.phoenix.read/71532 (Linux; U; Android 9; SM-N9860; Build/PQ3A.190705.10241111;tt-ok/3.12.13.20)",
+    "const:VIDEO_REFERER": "https://novelquickapp.com/",
+    "const:SITE_ORIGIN": "https://hongguoduanju.com",
+    "const:WEB_UA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    "__hex__": [
+      "3788260546453235"
+    ],
+    "__magic__": [],
+    "__algo_constant_count__": 0,
+    "__version__": [],
+    "__urls__": [
+      "https://api5-normal-sinfonlineb.fqnovel.com",
+      "https://hongguoduanju.com",
+      "https://novelquickapp.com/"
+    ],
+    "scalar:version_code": [
+      "71532"
+    ],
+    "scalar:aid": [
+      "8662"
+    ],
+    "scalar:iid": [
+      "3788260546453235"
+    ],
+    "scalar:device_id": [
+      "538083340353620"
+    ],
+    "_note": "独立实现，交叉验证参数"
+  }
+}

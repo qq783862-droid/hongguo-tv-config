@@ -1,0 +1,70 @@
+{
+  "ts": "2026-12-04T21:52:21+08:00",
+  "version_code": "71332",
+  "endpoint": "https://guotv.uuyun.cn/config.json",
+  "layers": {
+    "L0": {
+      "ok": true,
+      "domains": {
+        "site": {
+          "host": "hongguoduanju.com",
+          "dns": "ok",
+          "http": 200,
+          "tls": "ok"
+        },
+        "video_model": {
+          "host": "api5-normal-sinfonlineb.fqnovel.com",
+          "dns": "ok",
+          "http": 200,
+          "tls": "ok"
+        },
+        "app_search": {
+          "host": "api5-normal-sinfonlinea.fqnovel.com",
+          "dns": "ok",
+          "http": 200,
+          "tls": "ok"
+        }
+      }
+    },
+    "L0P": {
+      "ok": true,
+      "url": "https://guotv.uuyun.cn/config.json",
+      "http": 200,
+      "note": "发布端点 200 / JSON 合法 / schema 与必需字段齐全"
+    },
+    "L1": {
+      "ok": true,
+      "router_found": true,
+      "router_items": 2,
+      "note": "预览条目数 2 != 基线 3，网页可能改版"
+    },
+    "L2": {
+      "ok": null,
+      "routes": {},
+      "signer": "missing",
+      "skipped": true,
+      "note": "未配置 HG_SIGNER_URL，L2 跳过（不伪装成功）。签名器接 Go 核心或独立 sidecar。"
+    },
+    "L3": {
+      "ok": null,
+      "routes": {},
+      "signer": "missing",
+      "skipped": true,
+      "note": "未配置 HG_SIGNER_URL，L3 跳过。真播链路仍需 Go 核心 + MPVKit 验证。"
+    }
+  },
+  "streak": {
+    "L0": 0,
+    "L0P": 0,
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "hard_fail": [],
+  "escalated": [],
+  "skipped": [
+    "L2",
+    "L3"
+  ],
+  "verdict": "partial_skipped"
+}
