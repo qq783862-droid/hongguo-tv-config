@@ -47,6 +47,40 @@ python3 scripts/gate.py --self-test       # 改动检测 / 协议类判定 / 签
 python3 scripts/diff.py --offline         # 只用已存快照出报告
 ```
 
+## 本地定时探针（launchd，备用方案 / 当前已停用）
+
+> **当前主方案是 GitHub Actions。** 两边定时同为每小时 :17 / :47，同时跑会双写
+> `status.json`、发双份告警，所以本地任务已停用：
+> `~/Library/LaunchAgents/cn.uuyun.guotv.configprobe.plist` 已改名为 `.plist.disabled`，
+> 双击安装入口已删除。若以后要恢复，把后缀改回 `.plist`，再执行
+> `bash scripts/install_launchd.sh`；卸载内存中的任务用 `--uninstall`。
+
+不依赖 GitHub / Actions / token，直接在 Mac 上每半小时跑一次探针（备用）。
+
+- `scripts/probe_daemon.sh`：无人值守入口。只跑 `probe.py` 并把结果写回**同一个** `status.json`
+  （必须写同一个文件，否则「连续 2 次才告警」的去抖会失效）；**不跑** diff / gate / publish，
+  也不自动 commit —— 无人值守绝不碰发布链路。
+- `~/Library/LaunchAgents/cn.uuyun.guotv.configprobe.plist`：`StartCalendarInterval` 每小时
+  第 17、47 分各一次，`RunAtLoad` 立即跑一次，低优先级后台运行。
+- `scripts/install_launchd.sh`：安装 / 查看 / 卸载。
+
+```bash
+bash scripts/install_launchd.sh             # 在本机「终端 App」里执行，注册并立即验证
+bash scripts/install_launchd.sh --status    # 看任务状态、最近日志、告警标记
+bash scripts/install_launchd.sh --uninstall # 停用
+```
+
+plist 已放在 `~/Library/LaunchAgents/`，**注销重新登录 macOS 也会自动加载**，无需敲命令。
+
+产物（均已 gitignore）：
+
+- `reports/launchd-probe.log`：每次一行 `[时间] rc=... {verdict...}`，超 512 KB 自动轮转
+- `reports/ALERT.txt`：故障连续 2 次升级为 `alert` 时生成，恢复后自动删除；同时尽力发一条
+  macOS 通知（设 `HG_PROBE_NO_NOTIFY=1` 可只落盘、不弹通知）
+
+限制：LaunchAgent 只在**用户登录后**运行；Mac 关机 / 睡眠期间错过的不补跑，唤醒后跑一次。
+将来若改用 GitHub Actions，先 `--uninstall` 停掉本地任务，避免两边同时写 `status.json`。
+
 ## 改配置的标准流程
 
 1. 看 `reports/` 里最新的上游 diff 报告（**只出报告，不自动同步上游**）
@@ -75,6 +109,21 @@ python3 scripts/diff.py --offline         # 只用已存快照出报告
 `POST {"path","params","identity","sign"} → {"headers": {...}}`。
 未配置时 L2/L3 明确标记 `skipped`（**不伪装成功**），且闸门会**拒绝**协议类改动发布。
 这个 sidecar 只服务探针，**绝不放上 `guotv.uuyun.cn`**——那会把请求聚到自己 IP，变成风控单点。
+
+## 首次上云（一键，推荐）
+
+不需要在 GitHub 网页上填建仓表单。在本机「终端 App」里两步：
+
+1. 打开 token 生成页（已预填权限，滚到最底点 **Generate token**，复制 `ghp_` 开头那串）：
+   `https://github.com/settings/tokens/new?scopes=repo,workflow&description=hongguo-tv-config`
+2. 执行 `bash scripts/setup_github.sh`，按提示粘贴 token。
+
+脚本会校验 token → 自动创建 **Public** 仓库 `hongguo-tv-config`（已存在则跳过）→ 设 remote
+→ push → 手动触发一次 workflow → 打印 Actions 链接。token 只在进程内使用，不写进
+`.git/config`、不入库，用完可在 GitHub 设置里撤销。**不要把 token 发给任何人或提交到仓库。**
+
+前提：`main` 分支的本地改动已 commit（脚本只 push 已提交内容）；仓库必须是 Public，
+否则 schedule 不会按时执行。
 
 ## GitHub Secrets 清单
 

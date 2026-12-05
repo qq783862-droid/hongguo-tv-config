@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 *.local.json
+
+# launchd 后台探针产物（本地运行态，不入库）
+reports/ALERT.txt
+reports/launchd-*.log
+reports/.probe.lock/

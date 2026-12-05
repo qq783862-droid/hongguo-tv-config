@@ -4,7 +4,9 @@
 - 独立出口 IP、独立设备身份、不带真实账号、低频单线程、不并发、不压测
 - 失败分三类：network（自愈）/ risk_control（换身份重试一次）/ protocol_change（触发 diff）
 - 连续 2~3 次且跨时段复现才升级告警，不因单次抖动告警
-- 结果写 status.json，git 历史即快照
+- 结果写 status.json，git 历史即快照（Actions 每次 checkout 后由 workflow 提交回来）
+- 网络超时放宽到 12s：Actions runner 在美国，跨境访问上游 / 马来西亚端点延迟较高，
+  沿用 6s 会把纯网络抖动误判成故障、连累去抖告警
 
 L0P 是自有发布端点（cfg["endpoint"]）的专项检查，与其他层性质不同：
 上游域名挂了是外部问题，而证书过期 / Nginx 挂了 / config.json 被删或写坏，
@@ -75,7 +77,7 @@ def check_l0(cfg: dict) -> dict:
             rec["verdict"] = NETWORK
             out["ok"] = False
         try:
-            status, body, _ = http_get(url, timeout=6)
+            status, body, _ = http_get(url, timeout=12)
         except Exception as e:
             # http_get 只捕获 HTTPError；DNS / TLS / 超时会往外抛。
             # 单层失败不能打断整个探针，否则 L0P 等后续层根本跑不到。
@@ -127,7 +129,7 @@ def check_published_config(cfg: dict) -> dict:
         out.update(ok=False, verdict=PROTOCOL, note="config 缺少 endpoint 字段")
         return out
     try:
-        status, body, _ = http_get(url, timeout=6)
+        status, body, _ = http_get(url, timeout=12)
     except Exception as e:
         # 连不上 / TLS 失败 / 超时：多半是证书过期或服务挂了，归网络类自愈
         out.update(ok=False, verdict=NETWORK, error=str(e),
@@ -192,7 +194,7 @@ def check_l1(cfg: dict) -> dict:
     out = {"ok": True, "router_found": False, "router_items": None}
     url = cfg["endpoints"]["site"]
     try:
-        status, body, _ = http_get(url, timeout=8)
+        status, body, _ = http_get(url, timeout=12)
     except Exception as e:
         out.update(ok=False, verdict=NETWORK, error=str(e))
         return out
