@@ -118,9 +118,12 @@ plist 已放在 `~/Library/LaunchAgents/`，**注销重新登录 macOS 也会自
    `https://github.com/settings/tokens/new?scopes=repo,workflow&description=hongguo-tv-config`
 2. 执行 `bash scripts/setup_github.sh`，按提示粘贴 token。
 
-脚本会校验 token → 自动创建 **Public** 仓库 `hongguo-tv-config`（已存在则跳过）→ 设 remote
-→ push → 手动触发一次 workflow → 打印 Actions 链接。token 只在进程内使用，不写进
-`.git/config`、不入库，用完可在 GitHub 设置里撤销。**不要把 token 发给任何人或提交到仓库。**
+目标仓库已预填为 `https://github.com/qq783862-droid/hongguo-tv-config`（已核实：Public、
+空仓、默认分支 `main`）。脚本会校验 token → 取真实用户名 → **直接使用这个已建好的仓库，
+绝不另建同名仓** → 设 remote → push → 手动触发一次 workflow → 打印 Actions 链接。
+需要换目标时用 `HG_REPO_URL=https://github.com/<user>/<repo>.git bash scripts/setup_github.sh`。
+token 只在进程内使用，不写进 `.git/config`、不入库，用完可在 GitHub 设置里撤销。
+**不要把 token 发给任何人或提交到仓库。**
 
 前提：`main` 分支的本地改动已 commit（脚本只 push 已提交内容）；仓库必须是 Public，
 否则 schedule 不会按时执行。
