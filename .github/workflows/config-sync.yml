@@ -99,6 +99,8 @@ jobs:
             echo "无变更，跳过提交"
           else
             git commit -m "chore(config): probe/diff snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            # 并发 run 排队时前一个已 push；先 rebase 再推，避免 non-fast-forward
+            git pull --rebase origin main || true
             git push
           fi
 
