@@ -1,0 +1,8 @@
+{
+  "ts": "2026-12-05T11:55:23+08:00",
+  "changed_fields": [],
+  "is_protocol_change": false,
+  "signer_configured": false,
+  "decision": "no_change",
+  "reason": "候选与当前配置一致，无需发布"
+}
