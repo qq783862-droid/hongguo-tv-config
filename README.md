@@ -33,7 +33,6 @@ Actions 是离线定时任务。客户端内置兜底，所以这不是 C/S 配�
 | `scripts/gate.py` | 候选闸门：协议类改动要求签名器可用且 L2/L3 跑通才放行 |
 | `scripts/publish.sh` | scp 到服务器，`.tmp` → `mv` 原子替换 |
 | `.github/workflows/config-sync.yml` | 一个 job 跑完探针 / diff / 闸门 / 发布 / 快照回写 |
-| `deploy/nginx.conf` | 端点静态托管片段（独立子域名，只暴露 `/config.json`） |
 | `NOTICE.md` | 上游 pin、取回日期、本地修改记录（可回滚） |
 | `status.json` / `reports/` / `history/` | 探针状态、diff 报告、每版配置快照 |
 
@@ -139,18 +138,6 @@ token 只在进程内使用，不写进 `.git/config`、不入库，用完可在
 | `GITHUB_TOKEN` | Actions 内置，用于拉上游源、回写快照 | 自动提供 |
 
 config 仓库必须**公开**——私有仓会让客户端读配置也得带 token，等于把凭据塞进 App。
-
-## 端点约束（guotv.uuyun.cn）
-
-- 马来西亚境外地域，免 ICP 备案；域名与 HTTPS 证书已就绪
-- **独立子域名 + 独立站点**，目录里只放 `config.json`，不与同机其他业务混
-- 只做静态 GET，**绝不顺手放签名 sidecar / 取流代理**
-- `Content-Type: application/json`、`Cache-Control: no-cache`
-- certbot 自动续期 + 端点探活纳入 P1 验收（证书到期会让所有客户端同时拉不到配置）
-- 探针 **L0P** 会 GET 本端点的 `config.json`，校验 200 / 合法 JSON / `schema` 与必需字段齐全；
-  证书过期、Nginx 挂了、文件被删或写坏，连续 2 次即升级告警（客户端此时只会静默沿用兜底配置）
-- **P1 实测**：真实客厅宽带分时段（含 20:00–23:00）打端点 20–50 次；
-  成功率 >95% 则单端点 + 内置兜底即可，明显不稳再加国内 COS 镜像，不提前加组件
 
 ## 合规
 
